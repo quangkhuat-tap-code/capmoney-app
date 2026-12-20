@@ -39,6 +39,38 @@
                     android:paddingEnd="16dp"
                     android:paddingBottom="16dp">
 
+                    <!-- Tổng tài sản = tổng số dư mọi ví (AN-4) -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/wallet_total_assets"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/wallet_tv_total_assets"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/white"
+                        android:textSize="34sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wallet_tv_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="16dp"
+                        android:background="@color/border_subtle" />
+
                     <!-- Bộ lọc thời gian: Tháng này -->
                     <TextView
                         android:id="@+id/wallet_btn_current_month"
@@ -123,15 +155,8 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:textColor="@color/color_expense"
-                        android:textSize="36sp"
+                        android:textSize="24sp"
                         android:textStyle="bold" />
-
-                    <!-- Text đếm số ví (ẩn để giữ tương thích) -->
-                    <TextView
-                        android:id="@+id/wallet_tv_count"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:visibility="gone" />
 
                     <!-- Đường kẻ ngang phân cách mỏng -->
                     <View
@@ -309,7 +334,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="Tài khoản"
+                            android:text="@string/wallet_btn_add_short"
                             android:textColor="@color/white"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -370,26 +395,40 @@
                     android:layout_height="wrap_content"
                     android:nestedScrollingEnabled="false" />
 
-                <!-- SECTION: Sổ tiết kiệm -->
+                <!-- SECTION: Sổ tiết kiệm (bấm để thu gọn / mở) -->
                 <LinearLayout
+                    android:id="@+id/wallet_header_saving"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginBottom="12dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="4dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sổ tiết kiệm ⌄"
+                        android:text="@string/wallet_section_saving"
                         android:textColor="@color/white"
                         android:textSize="17sp"
                         android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/wallet_iv_saving_chevron"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="6dp"
+                        android:contentDescription="@string/wallet_saving_toggle"
+                        android:src="@drawable/ic_chevron_down_24"
+                        app:tint="@color/text_secondary" />
                 </LinearLayout>
 
-                <!-- Khung Sổ tiết kiệm rỗng -->
+                <!-- Khung Sổ tiết kiệm -->
                 <FrameLayout
+                    android:id="@+id/wallet_saving_container"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
 

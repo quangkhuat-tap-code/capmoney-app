@@ -55,7 +55,7 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <!-- Badge 1: 🍃 Hôm nay chưa chi tiêu -->
+                    <!-- Huy hiệu chi tiêu hôm nay: HomeFragment đổi chữ theo dữ liệu, ẩn khi xem tháng khác -->
                     <TextView
                         android:id="@+id/badge_no_expense"
                         android:layout_width="wrap_content"
@@ -65,24 +65,9 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="10dp"
                         android:paddingBottom="4dp"
-                        android:text="🍃 Hôm nay chưa chi tiêu"
+                        android:text="@string/home_badge_today_none"
+                        android:visibility="gone"
                         android:textColor="@color/color_income"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                    <!-- Badge 2: ☑️ 3/3 -->
-                    <TextView
-                        android:id="@+id/badge_check_ratio"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_badge_blue_pill"
-                        android:paddingStart="8dp"
-                        android:paddingTop="4dp"
-                        android:paddingEnd="8dp"
-                        android:paddingBottom="4dp"
-                        android:text="☑️ 3/3"
-                        android:textColor="@color/color_accent"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>

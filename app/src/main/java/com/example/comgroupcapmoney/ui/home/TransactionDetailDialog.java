@@ -8,7 +8,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -104,7 +103,6 @@ public class TransactionDetailDialog extends BottomSheetDialogFragment {
         TextView tvDetailCategory = view.findViewById(R.id.tv_detail_category);
         TextView tvDetailWallet = view.findViewById(R.id.tv_detail_wallet);
         TextView tvDetailTime = view.findViewById(R.id.tv_detail_time);
-        LinearLayout rowDetailNote = view.findViewById(R.id.row_detail_note);
         TextView tvDetailNote = view.findViewById(R.id.tv_detail_note);
         MaterialButton btnDeleteTx = view.findViewById(R.id.btn_delete_tx);
         CircularProgressIndicator progressDelete = view.findViewById(R.id.progress_delete);
@@ -141,10 +139,10 @@ public class TransactionDetailDialog extends BottomSheetDialogFragment {
 
         // Note
         if (tx.getNote() != null && !tx.getNote().trim().isEmpty()) {
-            rowDetailNote.setVisibility(View.VISIBLE);
+            tvDetailNote.setVisibility(View.VISIBLE);
             tvDetailNote.setText(tx.getNote().trim());
         } else {
-            rowDetailNote.setVisibility(View.GONE);
+            tvDetailNote.setVisibility(View.GONE);
         }
 
         // Sua: mo man chup o che do sua, Home tu tai lai trong onResume khi quay ve

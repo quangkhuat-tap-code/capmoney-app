@@ -192,7 +192,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Tổng thu nhập 👁"
+                            android:id="@+id/profile_tv_label_income"
+                            android:text="@string/profile_label_income_shown"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -224,7 +225,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Tổng chi tiêu 👁"
+                            android:id="@+id/profile_tv_label_expense"
+                            android:text="@string/profile_label_expense_shown"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>

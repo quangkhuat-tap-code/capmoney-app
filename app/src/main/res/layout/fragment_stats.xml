@@ -323,7 +323,7 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Sub-tabs: Danh mục -->
+            <!-- Tiêu đề mục: chi tiết theo danh mục -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -335,14 +335,10 @@
                 <TextView
                     android:id="@+id/stats_subtab_category"
                     android:layout_width="wrap_content"
-                    android:layout_height="34dp"
-                    android:background="@drawable/bg_filter_pill_active"
-                    android:gravity="center"
-                    android:paddingStart="18dp"
-                    android:paddingEnd="18dp"
-                    android:text="Danh mục"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stats_section_by_category"
                     android:textColor="@color/white"
-                    android:textSize="13sp"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -397,18 +393,18 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <!-- Header trong card: Nút xem ảnh góc phải -->
+                <!-- Header trong card: nút mở Tab Home dạng lưới ảnh -->
                 <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
 
                     <ImageButton
                         android:id="@+id/stats_btn_gallery_mode"
-                        android:layout_width="34dp"
-                        android:layout_height="34dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:layout_gravity="end"
                         android:background="@drawable/bg_circle_button"
-                        android:contentDescription="Xem ảnh"
+                        android:contentDescription="@string/stats_open_photo_grid"
                         android:src="@drawable/ic_gallery_24"
                         app:tint="@color/white" />
                 </FrameLayout>
@@ -489,12 +485,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Line summary ẩn (giữ ID nếu code cũ cần) -->
-            <TextView
-                android:id="@+id/stats_tv_summary_line"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:visibility="gone" />
 
             <!-- Biểu đồ Chi/Thu 6 tháng (Trend) -->
             <LinearLayout

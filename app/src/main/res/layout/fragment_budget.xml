@@ -72,27 +72,42 @@
                 </FrameLayout>
             </LinearLayout>
 
-            <!-- Thanh chon thang (ẩn nhưng giữ ID cho ViewModel) -->
+            <!-- Thanh chọn tháng: ‹ Tháng 10/2026 › -->
             <LinearLayout
                 android:id="@+id/budget_layout_month_selector"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:visibility="gone">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <ImageButton
                     android:id="@+id/budget_btn_prev_month"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp" />
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_circle_button"
+                    android:contentDescription="@string/budget_prev_month"
+                    android:src="@drawable/ic_chevron_left_24"
+                    app:tint="@color/color_accent" />
 
                 <TextView
                     android:id="@+id/budget_tv_month"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp" />
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
                 <ImageButton
                     android:id="@+id/budget_btn_next_month"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp" />
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_circle_button"
+                    android:contentDescription="@string/budget_next_month"
+                    android:src="@drawable/ic_chevron_right_24"
+                    app:tint="@color/color_accent" />
             </LinearLayout>
 
             <!-- Thanh tai du lieu -->
@@ -270,12 +285,17 @@
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
 
-                <!-- Action button ẩn để giữ listener -->
+                <!-- BU8: nút "Đặt ngân sách" khi tháng chưa có ngân sách -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/budget_btn_empty_action"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:visibility="gone" />
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/budget_empty_action"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    app:backgroundTint="@color/color_accent"
+                    app:cornerRadius="@dimen/corner_radius_pill" />
             </LinearLayout>
 
             <!-- SECTION: Bắt đầu nhanh với mẫu -->
@@ -289,74 +309,7 @@
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
-            <!-- Mẫu 1: Chi tiêu hàng tháng -->
-            <LinearLayout
-                android:id="@+id/budget_template_monthly"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:background="@drawable/bg_card_surface_20"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
-
-                <FrameLayout
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/bg_circle_icon_income"
-                    android:backgroundTint="#1F2A3D">
-
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_nav_wallets"
-                        app:tint="@color/color_accent" />
-                </FrameLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Chi tiêu hàng tháng"
-                        android:textColor="@color/white"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Một hạn mức chung cho mọi khoản chi"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Bạn tự nhập số tiền"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="13sp" />
-                </LinearLayout>
-
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_chevron_right_24"
-                    app:tint="@color/text_secondary" />
-            </LinearLayout>
-
-            <!-- Mẫu 2: Danh mục chi nhiều nhất -->
+            <!-- Mẫu: đặt hạn mức cho danh mục chi nhiều nhất tháng đang xem -->
             <LinearLayout
                 android:id="@+id/budget_template_category"
                 android:layout_width="match_parent"
@@ -402,7 +355,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Hạn mức riêng cho Giáo dục"
+                        android:id="@+id/budget_template_category_subtitle"
+                        android:text="@string/budget_template_top_none"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
 

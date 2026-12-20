@@ -213,12 +213,6 @@
         </com.google.android.material.card.MaterialCardView>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Compatibility hidden note row so existing bindings work without error -->
-    <LinearLayout
-        android:id="@+id/row_detail_note"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
 
     <!-- Action Buttons Row: Xóa & Sửa -->
     <LinearLayout

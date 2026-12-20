@@ -7,7 +7,10 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.example.comgroupcapmoney.R;
 import com.example.comgroupcapmoney.data.repository.BudgetRepository;
+import com.example.comgroupcapmoney.data.repository.StatsRepository;
 import com.example.comgroupcapmoney.model.Budget;
+import com.example.comgroupcapmoney.model.CategoryStat;
+import com.example.comgroupcapmoney.model.StatsSummary;
 import com.example.comgroupcapmoney.utils.SingleEvent;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -16,6 +19,9 @@ import java.util.List;
 public class BudgetViewModel extends AndroidViewModel {
 
     private final BudgetRepository repository;
+    private final StatsRepository statsRepository;
+    // Danh muc chi nhieu nhat thang dang xem (cho mau "Bat dau nhanh"); null = chua co khoan chi
+    private final MutableLiveData<CategoryStat> topCategory = new MutableLiveData<>(null);
 
     private int month;
     private int year;
@@ -36,6 +42,7 @@ public class BudgetViewModel extends AndroidViewModel {
     public BudgetViewModel(@NonNull Application application) {
         super(application);
         repository = new BudgetRepository(application);
+        statsRepository = new StatsRepository(application);
 
         Calendar now = Calendar.getInstance();
         month = now.get(Calendar.MONTH) + 1;
@@ -45,6 +52,7 @@ public class BudgetViewModel extends AndroidViewModel {
 
     public LiveData<int[]> getPeriod() { return period; }
     public LiveData<List<Budget>> getBudgets() { return budgets; }
+    public LiveData<CategoryStat> getTopCategory() { return topCategory; }
     public LiveData<Boolean> getLoading() { return loading; }
     public LiveData<String> getError() { return error; }
     public LiveData<SingleEvent<String>> getEvent() { return event; }
@@ -106,6 +114,7 @@ public class BudgetViewModel extends AndroidViewModel {
 
         loading.setValue(true);
         error.setValue(null);
+        loadTopCategory(id);
 
         repository.getBudgets(month, year, new BudgetRepository.Callback<List<Budget>>() {
             @Override
@@ -121,6 +130,24 @@ public class BudgetViewModel extends AndroidViewModel {
                 budgets.setValue(null);
                 error.setValue(message);
                 loading.setValue(false);
+            }
+        });
+    }
+
+    private void loadTopCategory(int id) {
+        statsRepository.getSummary(month, year, "expense", new StatsRepository.Callback<StatsSummary>() {
+            @Override
+            public void onSuccess(StatsSummary data) {
+                if (id != requestId) return;
+                List<CategoryStat> cats = data != null ? data.getCategories() : null;
+                // Server da sap xep theo so tien giam dan
+                topCategory.setValue(cats != null && !cats.isEmpty() ? cats.get(0) : null);
+            }
+
+            @Override
+            public void onError(String message, boolean isNetworkError) {
+                if (id != requestId) return;
+                topCategory.setValue(null);
             }
         });
     }

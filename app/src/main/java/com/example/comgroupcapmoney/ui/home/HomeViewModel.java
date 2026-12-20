@@ -46,6 +46,8 @@ public class HomeViewModel extends AndroidViewModel {
 
     private final MutableLiveData<List<Transaction>> transactions = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<double[]> totals = new MutableLiveData<>(new double[]{0.0, 0.0});
+    // Tong chi hom nay (moi vi); null = dang xem thang khac nen khong hien huy hieu
+    private final MutableLiveData<Double> todayExpense = new MutableLiveData<>(null);
     private final MutableLiveData<List<CalendarDay>> calendarDays = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
     private final MutableLiveData<String> error = new MutableLiveData<>(null);
@@ -76,6 +78,7 @@ public class HomeViewModel extends AndroidViewModel {
     public LiveData<Integer> getWalletFilter() { return walletFilter; }
     public LiveData<List<Transaction>> getTransactions() { return transactions; }
     public LiveData<double[]> getTotals() { return totals; }
+    public LiveData<Double> getTodayExpense() { return todayExpense; }
     public LiveData<List<CalendarDay>> getCalendarDays() { return calendarDays; }
     public LiveData<Boolean> getLoading() { return loading; }
     public LiveData<String> getError() { return error; }
@@ -116,6 +119,20 @@ public class HomeViewModel extends AndroidViewModel {
         }
         transactions.setValue(filtered);
         calculateTotalsAndCalendar(filtered);
+        todayExpense.setValue(computeTodayExpense());
+    }
+
+    private Double computeTodayExpense() {
+        if (!isCurrentMonth()) return null;
+        String todayKey = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
+                .format(Calendar.getInstance().getTime());
+        double sum = 0;
+        for (Transaction tx : allTransactions) {
+            if (tx.isExpense() && todayKey.equals(tx.getDayKey())) {
+                sum += tx.getAmount();
+            }
+        }
+        return sum;
     }
 
     private boolean matchesFilter(Transaction tx, int filter) {

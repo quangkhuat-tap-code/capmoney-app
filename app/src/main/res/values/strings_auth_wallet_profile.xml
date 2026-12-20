@@ -65,6 +65,13 @@
     <string name="profile_member_since">Thành viên từ %1$s</string>
     <string name="profile_default_name">Bạn</string>
     <string name="wallet_month_net_label">Chênh lệch thu − chi</string>
+    <string name="wallet_btn_add_short">Thêm ví</string>
+    <string name="profile_label_income_shown">Tổng thu nhập 👁</string>
+    <string name="profile_label_income_hidden">Tổng thu nhập 🙈</string>
+    <string name="profile_label_expense_shown">Tổng chi tiêu 👁</string>
+    <string name="profile_label_expense_hidden">Tổng chi tiêu 🙈</string>
+    <string name="profile_amount_hidden">••••••</string>
+    <string name="wallet_saving_toggle">Thu gọn hoặc mở danh sách sổ tiết kiệm</string>
     <string name="profile_btn_logout">Đăng xuất</string>
     <string name="profile_logout_confirm_title">Đăng xuất?</string>
     <string name="profile_logout_confirm_msg">Bạn sẽ cần đăng nhập lại để dùng ứng dụng.</string>

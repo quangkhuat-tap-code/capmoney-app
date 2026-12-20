@@ -25,6 +25,14 @@
     <string name="capture_error_unauthorized">Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại</string>
     <string name="capture_error_unknown">Đã có lỗi xảy ra, vui lòng thử lại</string>
     <string name="capture_retry">Thử lại</string>
+    <string name="capture_viewfinder_hint">Chạm để chụp ảnh</string>
+    <string name="capture_share">Chia sẻ</string>
+    <string name="capture_mic">Nói để nhập ghi chú</string>
+    <string name="capture_voice_prompt">Nói ghi chú cho khoản này</string>
+    <string name="capture_voice_unavailable">Máy chưa hỗ trợ nhập bằng giọng nói</string>
+    <string name="capture_calc_div_zero">Không chia được cho 0</string>
+    <string name="capture_calc_negative">Kết quả phải lớn hơn 0</string>
+    <string name="capture_calc_too_large">Số tiền quá lớn</string>
     <string name="capture_discard_title">Bỏ giao dịch này?</string>
     <string name="capture_discard_keep">Tiếp tục nhập</string>
     <string name="capture_discard_confirm">Bỏ</string>
@@ -32,6 +40,8 @@
 
     <!-- HomeFragment strings -->
     <string name="home_total_expense">Chi tiêu</string>
+    <string name="home_badge_today_none">🍃 Hôm nay chưa chi tiêu</string>
+    <string name="home_badge_today_spent">💸 Hôm nay đã chi %1$s</string>
     <string name="home_total_income">Thu nhập</string>
     <string name="home_mode_grid">🖼️ Lưới ảnh</string>
     <string name="home_mode_calendar">📅 Lịch</string>

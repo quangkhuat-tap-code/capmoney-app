@@ -9,6 +9,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.speech.RecognizerIntent;
+import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
@@ -84,7 +86,6 @@ public class CaptureExpenseActivity extends AppCompatActivity {
     private TextView tvAmountDisplay;
     private TextView tvAmountSuffix;
     private EditText etNote;
-    private EditText etAmountHidden;
 
     // Quick selection pills
     private TextView btnSelectCategoryPill;
@@ -95,11 +96,12 @@ public class CaptureExpenseActivity extends AppCompatActivity {
     private CircularProgressIndicator progressSave;
     private LinearProgressIndicator progressLoading;
 
-    // Calculator buffer
-    private long currentAmount = 0;
+    // Ban phim so co + − × ÷ (giu qua xoay man hinh trong ViewModel khong can: dang khoa man doc)
+    private final AmountCalculator calculator = new AmountCalculator();
 
     private ActivityResultLauncher<Uri> takePictureLauncher;
     private ActivityResultLauncher<PickVisualMediaRequest> pickImageLauncher;
+    private ActivityResultLauncher<Intent> voiceNoteLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -181,7 +183,6 @@ public class CaptureExpenseActivity extends AppCompatActivity {
         tvAmountDisplay = findViewById(R.id.tv_amount_display);
         tvAmountSuffix = findViewById(R.id.tv_amount_suffix);
         etNote = findViewById(R.id.et_note);
-        etAmountHidden = findViewById(R.id.et_amount);
 
         btnSelectCategoryPill = findViewById(R.id.btn_select_category_pill);
         btnSelectWalletPill = findViewById(R.id.btn_select_wallet_pill);
@@ -215,7 +216,7 @@ public class CaptureExpenseActivity extends AppCompatActivity {
         View btnC = findViewById(R.id.btn_calc_c);
         if (btnC != null) {
             btnC.setOnClickListener(v -> {
-                currentAmount = 0;
+                calculator.clear();
                 updateAmountUI();
             });
         }
@@ -223,17 +224,24 @@ public class CaptureExpenseActivity extends AppCompatActivity {
         View btnBackspace = findViewById(R.id.btn_calc_backspace);
         if (btnBackspace != null) {
             btnBackspace.setOnClickListener(v -> {
-                currentAmount = currentAmount / 10;
+                calculator.backspace();
                 updateAmountUI();
             });
         }
+
+        bindOperator(R.id.btn_calc_add, AmountCalculator.OP_ADD);
+        bindOperator(R.id.btn_calc_sub, AmountCalculator.OP_SUB);
+        bindOperator(R.id.btn_calc_mul, AmountCalculator.OP_MUL);
+        bindOperator(R.id.btn_calc_div, AmountCalculator.OP_DIV);
 
         // Done button: Hide numpad, show confirmed preview actions (Image 7)
         View btnDone = findViewById(R.id.btn_calc_done);
         if (btnDone != null) {
             btnDone.setOnClickListener(v -> {
-                if (currentAmount <= 0) {
-                    Toast.makeText(this, "Vui lòng nhập số tiền lớn hơn 0", Toast.LENGTH_SHORT).show();
+                int result = calculator.evaluate();
+                updateAmountUI();
+                if (result != AmountCalculator.OK) {
+                    showCalculatorError(result);
                     return;
                 }
                 layoutCalculatorNumpad.setVisibility(View.GONE);
@@ -268,7 +276,7 @@ public class CaptureExpenseActivity extends AppCompatActivity {
         View btnShare = findViewById(R.id.btn_action_share);
         if (btnShare != null) {
             btnShare.setOnClickListener(v -> {
-                String shareText = "CapMoney: Giao dịch " + CurrencyUtils.format(currentAmount) +
+                String shareText = "CapMoney: Giao dịch " + CurrencyUtils.format(calculator.preview()) +
                         (etNote.getText() != null && !etNote.getText().toString().isEmpty() ? " (" + etNote.getText() + ")" : "");
                 Intent sendIntent = new Intent();
                 sendIntent.setAction(Intent.ACTION_SEND);
@@ -280,28 +288,60 @@ public class CaptureExpenseActivity extends AppCompatActivity {
     }
 
     private void appendDigit(int digit) {
-        if (currentAmount > 100_000_000_000L) return; // Prevent overflow
-        currentAmount = (currentAmount * 10) + digit;
+        calculator.appendDigit(digit);
         updateAmountUI();
     }
 
     private void appendTripleZero() {
-        if (currentAmount == 0) return;
-        if (currentAmount > 100_000_000L) return;
-        currentAmount = currentAmount * 1000;
+        calculator.appendTripleZero();
+        updateAmountUI();
+    }
+
+    private void bindOperator(int viewId, char op) {
+        View v = findViewById(viewId);
+        if (v == null) return;
+        v.setOnClickListener(btn -> {
+            int result = calculator.pressOperator(op);
+            if (result != AmountCalculator.OK) {
+                showCalculatorError(result);
+            }
+            updateAmountUI();
+        });
+    }
+
+    private void showCalculatorError(int code) {
+        int msg;
+        if (code == AmountCalculator.ERR_DIV_ZERO) {
+            msg = R.string.capture_calc_div_zero;
+        } else if (code == AmountCalculator.ERR_TOO_LARGE) {
+            msg = R.string.capture_calc_too_large;
+        } else {
+            msg = R.string.capture_calc_negative;
+        }
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+    }
+
+    /** Dat thang so tien (sua giao dich, so doc tu hoa don). */
+    private void setAmount(long amount) {
+        calculator.set(amount);
         updateAmountUI();
     }
 
     private void updateAmountUI() {
-        if (currentAmount == 0) {
-            tvAmountDisplay.setText("0");
+        String text;
+        if (calculator.hasPendingOp()) {
+            // Dang go phep tinh: hien ca bieu thuc, chu nho lai cho vua khung
+            long right = calculator.getOperand();
+            text = CurrencyUtils.formatInput(calculator.getPending()) + " " + calculator.getOp()
+                    + (right > 0 ? " " + CurrencyUtils.formatInput(right) : "");
+            tvAmountDisplay.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
         } else {
-            tvAmountDisplay.setText(CurrencyUtils.formatInput(currentAmount));
+            long value = calculator.getOperand();
+            text = value == 0 ? "0" : CurrencyUtils.formatInput(value);
+            tvAmountDisplay.setTextSize(TypedValue.COMPLEX_UNIT_SP, 32);
         }
-        viewModel.setAmount(currentAmount);
-        if (etAmountHidden != null) {
-            etAmountHidden.setText(String.valueOf(currentAmount));
-        }
+        tvAmountDisplay.setText(text);
+        viewModel.setAmount(calculator.preview());
     }
 
     private void setupEditMode(Bundle savedInstanceState) {
@@ -338,8 +378,7 @@ public class CaptureExpenseActivity extends AppCompatActivity {
         }
 
         if (firstInit && savedInstanceState == null) {
-            currentAmount = Math.round(tx.getAmount());
-            updateAmountUI();
+            setAmount(Math.round(tx.getAmount()));
             etNote.setText(tx.getNote() != null ? tx.getNote() : "");
         }
     }
@@ -351,6 +390,24 @@ public class CaptureExpenseActivity extends AppCompatActivity {
                     if (Boolean.TRUE.equals(success) && pendingCaptureUri != null) {
                         viewModel.setPhoto(pendingCaptureUri);
                     }
+                }
+        );
+
+        // Nhap ghi chu bang giong noi (dung trinh nhan dang giong noi cua may, khong can quyen ghi am)
+        voiceNoteLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() != RESULT_OK || result.getData() == null) return;
+                    java.util.ArrayList<String> texts =
+                            result.getData().getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                    if (texts == null || texts.isEmpty()) return;
+                    String spoken = texts.get(0).trim();
+                    if (spoken.isEmpty()) return;
+                    String current = etNote.getText() != null ? etNote.getText().toString().trim() : "";
+                    String merged = current.isEmpty() ? spoken : current + " " + spoken;
+                    if (merged.length() > 200) merged = merged.substring(0, 200);
+                    etNote.setText(merged);
+                    etNote.setSelection(merged.length());
                 }
         );
 
@@ -371,6 +428,8 @@ public class CaptureExpenseActivity extends AppCompatActivity {
         }
 
         btnTakePhoto.setOnClickListener(v -> launchCamera());
+        findViewById(R.id.card_viewfinder).setOnClickListener(v -> launchCamera());
+        findViewById(R.id.btn_mic).setOnClickListener(v -> launchVoiceNote());
         btnPickPhoto.setOnClickListener(v -> launchGallery());
         btnSkipPhoto.setOnClickListener(v -> {
             layoutPhotoEmpty.setVisibility(View.GONE);
@@ -426,7 +485,7 @@ public class CaptureExpenseActivity extends AppCompatActivity {
         boolean hasData = editing
                 ? viewModel.hasEditChanges()
                 : viewModel.getPhotoUri().getValue() != null
-                || currentAmount > 0
+                || calculator.preview() > 0
                 || (etNote.getText() != null && !etNote.getText().toString().trim().isEmpty());
 
         if (hasData) {
@@ -446,6 +505,18 @@ public class CaptureExpenseActivity extends AppCompatActivity {
             takePictureLauncher.launch(pendingCaptureUri);
         } catch (ActivityNotFoundException e) {
             Toast.makeText(this, R.string.capture_err_no_camera, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void launchVoiceNote() {
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "vi-VN");
+        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, getString(R.string.capture_voice_prompt));
+        try {
+            voiceNoteLauncher.launch(intent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, R.string.capture_voice_unavailable, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -535,20 +606,17 @@ public class CaptureExpenseActivity extends AppCompatActivity {
             }
             String money = CurrencyUtils.format(chip.amount);
             if (chip.mode == CaptureViewModel.ReceiptChip.FILLED) {
-                currentAmount = chip.amount;
-                updateAmountUI();
+                setAmount(chip.amount);
                 receiptChip.setText(getString(R.string.receipt_filled, money));
                 receiptChip.setOnClickListener(v -> {
                     viewModel.dismissReceiptChip();
-                    currentAmount = 0;
-                    updateAmountUI();
+                    setAmount(0);
                 });
             } else {
                 receiptChip.setText(getString(R.string.receipt_suggest, money));
                 receiptChip.setOnClickListener(v -> {
                     viewModel.dismissReceiptChip();
-                    currentAmount = chip.amount;
-                    updateAmountUI();
+                    setAmount(chip.amount);
                 });
             }
             receiptChip.setVisibility(View.VISIBLE);

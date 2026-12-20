@@ -46,11 +46,18 @@ public class BudgetFormDialog extends BottomSheetDialogFragment {
     private static final String ARG_YEAR = "year";
     private static final String ARG_BUDGETED_IDS = "budgeted_category_ids";
     private static final String ARG_EDITING = "editing";
+    private static final String ARG_PRESELECT = "preselect_category_id";
     private static final String STATE_SELECTED_CATEGORY = "selected_category_id";
 
     private static final int NO_CATEGORY = -1;
 
     public static BudgetFormDialog newInstance(int month, int year, ArrayList<Integer> budgetedCategoryIds, Budget editingOrNull) {
+        return newInstance(month, year, budgetedCategoryIds, editingOrNull, NO_CATEGORY);
+    }
+
+    /** preselectCategoryId: danh muc chon san khi mo form Them (vd tu mau "chi nhieu nhat"). */
+    public static BudgetFormDialog newInstance(int month, int year, ArrayList<Integer> budgetedCategoryIds,
+                                               Budget editingOrNull, int preselectCategoryId) {
         BudgetFormDialog dialog = new BudgetFormDialog();
         Bundle args = new Bundle();
         args.putInt(ARG_MONTH, month);
@@ -59,6 +66,7 @@ public class BudgetFormDialog extends BottomSheetDialogFragment {
         if (editingOrNull != null) {
             args.putSerializable(ARG_EDITING, editingOrNull);
         }
+        args.putInt(ARG_PRESELECT, preselectCategoryId);
         dialog.setArguments(args);
         return dialog;
     }
@@ -101,6 +109,8 @@ public class BudgetFormDialog extends BottomSheetDialogFragment {
             selectedCategoryId = savedInstanceState.getInt(STATE_SELECTED_CATEGORY, NO_CATEGORY);
         } else if (editing != null) {
             selectedCategoryId = editing.getCategoryId();
+        } else if (args != null) {
+            selectedCategoryId = args.getInt(ARG_PRESELECT, NO_CATEGORY);
         }
 
         repository = new BudgetRepository(requireContext());
