@@ -25,6 +25,9 @@ import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.Target;
 import com.example.comgroupcapmoney.R;
+import com.example.comgroupcapmoney.data.api.ServerAddress;
+import com.example.comgroupcapmoney.data.api.ServerConfig;
+import com.example.comgroupcapmoney.ui.settings.ServerAddressDialog;
 import com.example.comgroupcapmoney.model.UserProfile;
 import com.example.comgroupcapmoney.ui.auth.SessionManager;
 import com.example.comgroupcapmoney.utils.CurrencyUtils;
@@ -122,6 +125,20 @@ public class ProfileFragment extends Fragment {
         view.findViewById(R.id.profile_btn_logout).setOnClickListener(v -> confirmLogout());
         view.findViewById(R.id.profile_btn_change_password).setOnClickListener(v ->
                 ChangePasswordDialog.newInstance().show(getChildFragmentManager(), "change_password"));
+
+        // Doi may chu backend; doi xong tai lai thong tin tu may chu moi
+        TextView tvServer = view.findViewById(R.id.profile_tv_server);
+        tvServer.setText(ServerAddress.display(ServerConfig.getOrigin()));
+        view.findViewById(R.id.profile_btn_server).setOnClickListener(v -> {
+            if (getChildFragmentManager().findFragmentByTag(ServerAddressDialog.TAG) == null) {
+                ServerAddressDialog.newInstance().show(getChildFragmentManager(), ServerAddressDialog.TAG);
+            }
+        });
+        getChildFragmentManager().setFragmentResultListener(ServerAddressDialog.RESULT_KEY, getViewLifecycleOwner(),
+                (key, bundle) -> {
+                    tvServer.setText(ServerAddress.display(ServerConfig.getOrigin()));
+                    viewModel.loadProfile();
+                });
 
         viewModel = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
         skipNextResumeLoad = savedInstanceState != null && viewModel.getProfile().getValue() != null;

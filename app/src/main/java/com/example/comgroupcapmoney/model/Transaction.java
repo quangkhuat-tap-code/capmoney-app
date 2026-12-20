@@ -106,7 +106,7 @@ public class Transaction implements Serializable {
         if (imageUrl == null || imageUrl.trim().isEmpty()) {
             return null;
         }
-        return ApiClient.IMAGE_BASE_URL + imageUrl;
+        return ApiClient.getImageBaseUrl() + imageUrl;
     }
 
     public Date getParsedDate() {

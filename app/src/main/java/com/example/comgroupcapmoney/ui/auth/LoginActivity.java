@@ -13,6 +13,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.example.comgroupcapmoney.R;
+import com.example.comgroupcapmoney.data.api.ServerAddress;
+import com.example.comgroupcapmoney.data.api.ServerConfig;
+import com.example.comgroupcapmoney.ui.settings.ServerAddressDialog;
 import com.example.comgroupcapmoney.ui.main.MainActivity;
 import com.example.comgroupcapmoney.utils.SharedPrefManager;
 import com.google.android.material.button.MaterialButton;
@@ -29,10 +32,12 @@ public class LoginActivity extends AppCompatActivity {
     private MaterialButton btnLogin;
     private ProgressBar progress;
     private AuthViewModel viewModel;
+    private TextView tvServer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ServerConfig.init(this);
         // Da co token thi vao thang man chinh
         if (SharedPrefManager.getInstance(this).isLoggedIn()) {
             openMain();
@@ -53,6 +58,17 @@ public class LoginActivity extends AppCompatActivity {
 
         btnLogin.setOnClickListener(v -> submit());
         tvGoRegister.setOnClickListener(v -> startActivity(new Intent(this, RegisterActivity.class)));
+
+        // Chon may chu backend truoc khi dang nhap (chay tren dien thoai that)
+        tvServer = findViewById(R.id.auth_tv_server);
+        renderServer();
+        tvServer.setOnClickListener(v -> {
+            if (getSupportFragmentManager().findFragmentByTag(ServerAddressDialog.TAG) == null) {
+                ServerAddressDialog.newInstance().show(getSupportFragmentManager(), ServerAddressDialog.TAG);
+            }
+        });
+        getSupportFragmentManager().setFragmentResultListener(ServerAddressDialog.RESULT_KEY, this,
+                (key, bundle) -> renderServer());
 
         viewModel.getLoading().observe(this, this::setLoading);
         viewModel.getSuccess().observe(this, result -> {
@@ -115,5 +131,9 @@ public class LoginActivity extends AppCompatActivity {
             v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
             return WindowInsetsCompat.CONSUMED;
         });
+    }
+
+    private void renderServer() {
+        tvServer.setText(getString(R.string.server_label, ServerAddress.display(ServerConfig.getOrigin())));
     }
 }
