@@ -108,16 +108,21 @@ public class TransactionDetailDialog extends BottomSheetDialogFragment {
         CircularProgressIndicator progressDelete = view.findViewById(R.id.progress_delete);
 
         // Photo
+        // Khung anh luon hien vi so tien, danh muc, ghi chu nam tren khung nay
         String imageUrl = tx.getFullImageUrl();
+        TextView tvDetailPlaceholder = view.findViewById(R.id.tv_detail_placeholder);
+        layoutPhotoContainer.setVisibility(View.VISIBLE);
         if (imageUrl != null && !imageUrl.trim().isEmpty()) {
-            layoutPhotoContainer.setVisibility(View.VISIBLE);
+            tvDetailPlaceholder.setVisibility(View.GONE);
             int cornerPx = getResources().getDimensionPixelSize(R.dimen.corner_radius_card);
             Glide.with(this)
                     .load(imageUrl)
                     .transform(new RoundedCorners(cornerPx))
                     .into(ivDetailPhoto);
         } else {
-            layoutPhotoContainer.setVisibility(View.GONE);
+            ivDetailPhoto.setImageDrawable(null);
+            tvDetailPlaceholder.setText(tx.getCategoryIcon() != null ? tx.getCategoryIcon() : "💰");
+            tvDetailPlaceholder.setVisibility(View.VISIBLE);
         }
 
         // Amount
@@ -146,10 +151,14 @@ public class TransactionDetailDialog extends BottomSheetDialogFragment {
         }
 
         // Sua: mo man chup o che do sua, Home tu tai lai trong onResume khi quay ve
-        view.findViewById(R.id.btn_edit_tx).setOnClickListener(v -> {
+        View.OnClickListener openEdit = v -> {
             dismiss();
             startActivity(CaptureExpenseActivity.editIntent(requireContext(), tx));
-        });
+        };
+        View btnEditTx = view.findViewById(R.id.btn_edit_tx);
+        btnEditTx.setOnClickListener(openEdit);
+        // Ca vien "Sua" bam duoc, khong chi icon 24dp
+        ((View) btnEditTx.getParent()).setOnClickListener(openEdit);
 
         // Add transaction for same day button (bottom)
         View btnAddTxSameDay = view.findViewById(R.id.btn_add_tx_same_day);
