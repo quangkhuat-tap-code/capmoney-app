@@ -43,21 +43,6 @@
             android:textStyle="bold"
             android:visibility="gone" />
 
-        <!-- Right Badge (☑️ 3/3) -->
-        <TextView
-            android:id="@+id/tv_badge_ratio"
-            android:layout_width="wrap_content"
-            android:layout_height="36dp"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:background="@drawable/bg_badge_blue_pill"
-            android:gravity="center"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:text="☑️ 3/3"
-            android:textColor="@color/color_accent"
-            android:textSize="13sp"
-            android:textStyle="bold" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/progress_loading"
@@ -104,6 +89,9 @@
                         android:id="@+id/card_viewfinder"
                         android:layout_width="0dp"
                         android:layout_height="0dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:contentDescription="@string/capture_take_photo"
                         app:cardBackgroundColor="@color/bg_card"
                         app:cardCornerRadius="@dimen/corner_radius_camera"
                         app:strokeWidth="1dp"
@@ -118,73 +106,28 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent">
 
-                            <!-- Camera Placeholder / Texture -->
-                            <View
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="#121218" />
-
-                            <!-- Flash Button (Top-Left) -->
-                            <FrameLayout
-                                android:id="@+id/btn_camera_flash"
-                                android:layout_width="38dp"
-                                android:layout_height="38dp"
-                                android:layout_gravity="top|start"
-                                android:layout_margin="16dp"
-                                android:background="@drawable/bg_circle_button">
-
-                                <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
-                                    android:layout_gravity="center"
-                                    android:src="@drawable/ic_flash_24"
-                                    app:tint="@color/white" />
-                            </FrameLayout>
-
-                            <!-- Flip Camera Button (Top-Right) -->
-                            <FrameLayout
-                                android:id="@+id/btn_camera_flip"
-                                android:layout_width="38dp"
-                                android:layout_height="38dp"
-                                android:layout_gravity="top|end"
-                                android:layout_margin="16dp"
-                                android:background="@drawable/bg_circle_button">
-
-                                <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
-                                    android:layout_gravity="center"
-                                    android:src="@drawable/ic_camera_flip_24"
-                                    app:tint="@color/white" />
-                            </FrameLayout>
-
-                            <!-- Zoom Controls: 1x, 2x (Bottom-Center) -->
+                            <!-- Khung chụp: bấm vào để mở camera của máy -->
                             <LinearLayout
                                 android:layout_width="wrap_content"
-                                android:layout_height="32dp"
-                                android:layout_gravity="bottom|center_horizontal"
-                                android:layout_marginBottom="16dp"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:layout_width="56dp"
+                                    android:layout_height="56dp"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_camera_24"
+                                    app:tint="@color/text_secondary" />
 
                                 <TextView
-                                    android:id="@+id/tv_zoom_1x"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="1x"
-                                    android:textColor="#F5A623"
-                                    android:textSize="13sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:id="@+id/tv_zoom_2x"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="16dp"
-                                    android:text="2x"
-                                    android:textColor="@color/white"
-                                    android:textSize="13sp"
-                                    android:textStyle="bold" />
+                                    android:layout_marginTop="12dp"
+                                    android:text="@string/capture_viewfinder_hint"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="14sp" />
                             </LinearLayout>
 
                         </FrameLayout>
@@ -206,24 +149,6 @@
                         android:background="@drawable/bg_camera_shutter"
                         android:clickable="true"
                         android:focusable="true" />
-
-                    <!-- Receipt list button (Right) -->
-                    <FrameLayout
-                        android:id="@+id/btn_receipt_list"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginEnd="16dp"
-                        android:background="@drawable/bg_circle_button">
-
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_receipt_24"
-                            app:tint="@color/text_secondary" />
-                    </FrameLayout>
                 </RelativeLayout>
 
                 <!-- Pick from Gallery Pill (Purple) -->
@@ -536,7 +461,11 @@
                         android:layout_height="38dp"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
-                        android:background="@drawable/bg_filter_pill_active">
+                        android:background="@drawable/bg_filter_pill_active"
+                        android:clickable="true"
+                        android:contentDescription="@string/capture_mic"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackgroundBorderless">
 
                         <ImageView
                             android:layout_width="20dp"
@@ -726,7 +655,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
-                            android:text="Share"
+                            android:text="@string/capture_share"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -794,50 +723,5 @@
         </FrameLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Hidden compatibility elements to ensure zero regression for existing view binding -->
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone">
-
-        <EditText
-            android:id="@+id/et_amount"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <com.google.android.material.button.MaterialButtonToggleGroup
-            android:id="@+id/toggle_type"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_type_expense"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_type_income"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-        </com.google.android.material.button.MaterialButtonToggleGroup>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/row_wallet_category"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-            <TextView
-                android:id="@+id/tv_wallet_category"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/row_date"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_save"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

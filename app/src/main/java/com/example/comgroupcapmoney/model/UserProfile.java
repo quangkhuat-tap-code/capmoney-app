@@ -54,7 +54,7 @@ public class UserProfile {
         if (avatarUrl == null || avatarUrl.trim().isEmpty()) {
             return null;
         }
-        return ApiClient.IMAGE_BASE_URL + avatarUrl;
+        return ApiClient.getImageBaseUrl() + avatarUrl;
     }
 
     public String getCreatedAt() {

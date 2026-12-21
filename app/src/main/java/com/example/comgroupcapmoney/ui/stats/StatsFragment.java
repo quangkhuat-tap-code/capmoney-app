@@ -20,6 +20,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.comgroupcapmoney.R;
 import com.example.comgroupcapmoney.ui.auth.SessionManager;
+import com.example.comgroupcapmoney.ui.home.HomeViewModel;
+import com.example.comgroupcapmoney.ui.main.MainActivity;
 import com.example.comgroupcapmoney.model.CategoryStat;
 import com.example.comgroupcapmoney.model.StatsSummary;
 import com.example.comgroupcapmoney.model.TrendPoint;
@@ -52,7 +54,6 @@ public class StatsFragment extends Fragment {
     private MaterialButtonToggleGroup toggleType;
     private MaterialButton btnExpense;
     private MaterialButton btnIncome;
-    private TextView tvSummaryLine;
     private View layoutOfflineBanner;
     private TextView tvOfflineBanner;
     private LinearProgressIndicator progress;
@@ -142,12 +143,18 @@ public class StatsFragment extends Fragment {
 
     private void initViews(View view) {
         btnPrevMonth = view.findViewById(R.id.stats_btn_prev_month);
+        // Nut xem anh: chuyen sang Tab Home dang luoi anh
+        view.findViewById(R.id.stats_btn_gallery_mode).setOnClickListener(v -> {
+            new ViewModelProvider(requireActivity()).get(HomeViewModel.class).setViewMode(HomeViewModel.MODE_GRID);
+            if (requireActivity() instanceof MainActivity) {
+                ((MainActivity) requireActivity()).selectTab(0);
+            }
+        });
         btnNextMonth = view.findViewById(R.id.stats_btn_next_month);
         tvMonth = view.findViewById(R.id.stats_tv_month);
         toggleType = view.findViewById(R.id.stats_toggle_type);
         btnExpense = view.findViewById(R.id.stats_btn_expense);
         btnIncome = view.findViewById(R.id.stats_btn_income);
-        tvSummaryLine = view.findViewById(R.id.stats_tv_summary_line);
         layoutOfflineBanner = view.findViewById(R.id.stats_layout_offline_banner);
         tvOfflineBanner = view.findViewById(R.id.stats_tv_offline_banner);
         progress = view.findViewById(R.id.stats_progress);
@@ -405,12 +412,6 @@ public class StatsFragment extends Fragment {
             return;
         }
 
-        if (tvSummaryLine != null) {
-            tvSummaryLine.setVisibility(View.VISIBLE);
-            tvSummaryLine.setText(getString(R.string.stats_summary_line,
-                    CurrencyUtils.format(s.getTotalIncome()), CurrencyUtils.format(s.getTotalExpense())));
-        }
-
         if (tvIncomeAmount != null) {
             tvIncomeAmount.setText(CurrencyUtils.format(s.getTotalIncome()));
         }
@@ -448,7 +449,6 @@ public class StatsFragment extends Fragment {
     }
 
     private void hideContent() {
-        tvSummaryLine.setVisibility(View.GONE);
         layoutOfflineBanner.setVisibility(View.GONE);
         pieChart.setVisibility(View.GONE);
         rvCategories.setVisibility(View.GONE);

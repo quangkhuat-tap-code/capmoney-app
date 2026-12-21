@@ -25,6 +25,9 @@ import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.Target;
 import com.example.comgroupcapmoney.R;
+import com.example.comgroupcapmoney.data.api.ServerAddress;
+import com.example.comgroupcapmoney.data.api.ServerConfig;
+import com.example.comgroupcapmoney.ui.settings.ServerAddressDialog;
 import com.example.comgroupcapmoney.model.UserProfile;
 import com.example.comgroupcapmoney.ui.auth.SessionManager;
 import com.example.comgroupcapmoney.utils.CurrencyUtils;
@@ -47,6 +50,11 @@ public class ProfileFragment extends Fragment {
     private TextView tvTransactions;
     private TextView tvIncome;
     private TextView tvExpense;
+    private TextView tvLabelIncome;
+    private TextView tvLabelExpense;
+    // Bam 👁 de an/hien tong thu, tong chi (giu qua xoay man hinh)
+    private static final String STATE_AMOUNTS_HIDDEN = "amounts_hidden";
+    private boolean amountsHidden;
     private View btnRetry;
     private ImageView ivAvatar;
     private View avatarContainer;
@@ -93,6 +101,17 @@ public class ProfileFragment extends Fragment {
         tvTransactions = view.findViewById(R.id.profile_tv_stat_transactions);
         tvIncome = view.findViewById(R.id.profile_tv_stat_income);
         tvExpense = view.findViewById(R.id.profile_tv_stat_expense);
+        tvLabelIncome = view.findViewById(R.id.profile_tv_label_income);
+        tvLabelExpense = view.findViewById(R.id.profile_tv_label_expense);
+        amountsHidden = savedInstanceState != null && savedInstanceState.getBoolean(STATE_AMOUNTS_HIDDEN, false);
+        View.OnClickListener toggleAmounts = v -> {
+            amountsHidden = !amountsHidden;
+            renderAmounts();
+        };
+        for (View v : new View[]{tvIncome, tvExpense, tvLabelIncome, tvLabelExpense}) {
+            v.setOnClickListener(toggleAmounts);
+        }
+        renderAmounts();
         btnRetry = view.findViewById(R.id.profile_btn_retry);
         ivAvatar = view.findViewById(R.id.profile_iv_avatar);
         avatarContainer = view.findViewById(R.id.avatar_container);
@@ -106,6 +125,20 @@ public class ProfileFragment extends Fragment {
         view.findViewById(R.id.profile_btn_logout).setOnClickListener(v -> confirmLogout());
         view.findViewById(R.id.profile_btn_change_password).setOnClickListener(v ->
                 ChangePasswordDialog.newInstance().show(getChildFragmentManager(), "change_password"));
+
+        // Doi may chu backend; doi xong tai lai thong tin tu may chu moi
+        TextView tvServer = view.findViewById(R.id.profile_tv_server);
+        tvServer.setText(ServerAddress.display(ServerConfig.getOrigin()));
+        view.findViewById(R.id.profile_btn_server).setOnClickListener(v -> {
+            if (getChildFragmentManager().findFragmentByTag(ServerAddressDialog.TAG) == null) {
+                ServerAddressDialog.newInstance().show(getChildFragmentManager(), ServerAddressDialog.TAG);
+            }
+        });
+        getChildFragmentManager().setFragmentResultListener(ServerAddressDialog.RESULT_KEY, getViewLifecycleOwner(),
+                (key, bundle) -> {
+                    tvServer.setText(ServerAddress.display(ServerConfig.getOrigin()));
+                    viewModel.loadProfile();
+                });
 
         viewModel = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
         skipNextResumeLoad = savedInstanceState != null && viewModel.getProfile().getValue() != null;
@@ -184,8 +217,27 @@ public class ProfileFragment extends Fragment {
             tvMemberSince.setVisibility(View.GONE);
         }
         tvTransactions.setText(String.valueOf(profile.getTotalTransactions()));
-        tvIncome.setText(CurrencyUtils.format(profile.getTotalIncome()));
-        tvExpense.setText(CurrencyUtils.format(profile.getTotalExpense()));
+        renderAmounts();
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(STATE_AMOUNTS_HIDDEN, amountsHidden);
+    }
+
+    private void renderAmounts() {
+        tvLabelIncome.setText(amountsHidden ? R.string.profile_label_income_hidden : R.string.profile_label_income_shown);
+        tvLabelExpense.setText(amountsHidden ? R.string.profile_label_expense_hidden : R.string.profile_label_expense_shown);
+        UserProfile profile = viewModel != null ? viewModel.getProfile().getValue() : null;
+        if (profile == null) return;
+        if (amountsHidden) {
+            tvIncome.setText(R.string.profile_amount_hidden);
+            tvExpense.setText(R.string.profile_amount_hidden);
+        } else {
+            tvIncome.setText(CurrencyUtils.format(profile.getTotalIncome()));
+            tvExpense.setText(CurrencyUtils.format(profile.getTotalExpense()));
+        }
     }
 
     // Co anh thi chong anh tron len chu cai; khong co anh hoac tai anh loi thi hien chu cai

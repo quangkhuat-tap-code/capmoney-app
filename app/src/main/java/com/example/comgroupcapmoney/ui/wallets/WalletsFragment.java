@@ -38,7 +38,13 @@ public class WalletsFragment extends Fragment {
     private View layoutError;
     private ProgressBar progress;
     private TextView tvTotal;
+    private TextView tvTotalAssets;
     private TextView tvCount;
+    private View savingContainer;
+    private View ivSavingChevron;
+    // Trang thai thu gon muc So tiet kiem, giu qua xoay man hinh
+    private static final String STATE_SAVING_COLLAPSED = "saving_collapsed";
+    private boolean savingCollapsed;
     private TextView tvEmptySaving;
     private TextView tvError;
     private TextView tvCacheBanner;
@@ -77,7 +83,16 @@ public class WalletsFragment extends Fragment {
         layoutError = view.findViewById(R.id.wallet_layout_error);
         progress = view.findViewById(R.id.wallet_progress);
         tvTotal = view.findViewById(R.id.wallet_tv_total);
+        tvTotalAssets = view.findViewById(R.id.wallet_tv_total_assets);
         tvCount = view.findViewById(R.id.wallet_tv_count);
+        savingContainer = view.findViewById(R.id.wallet_saving_container);
+        ivSavingChevron = view.findViewById(R.id.wallet_iv_saving_chevron);
+        savingCollapsed = savedInstanceState != null && savedInstanceState.getBoolean(STATE_SAVING_COLLAPSED, false);
+        applySavingCollapsed();
+        view.findViewById(R.id.wallet_header_saving).setOnClickListener(v -> {
+            savingCollapsed = !savingCollapsed;
+            applySavingCollapsed();
+        });
         tvEmptySaving = view.findViewById(R.id.wallet_tv_empty_saving);
         tvError = view.findViewById(R.id.wallet_tv_error);
 
@@ -177,6 +192,21 @@ public class WalletsFragment extends Fragment {
     }
 
     @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(STATE_SAVING_COLLAPSED, savingCollapsed);
+    }
+
+    private void applySavingCollapsed() {
+        if (savingContainer != null) {
+            savingContainer.setVisibility(savingCollapsed ? View.GONE : View.VISIBLE);
+        }
+        if (ivSavingChevron != null) {
+            ivSavingChevron.setRotation(savingCollapsed ? -90f : 0f);
+        }
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         // Tai lai moi lan quay ve tab de thay so du moi (vd sau khi ghi chi tieu)
@@ -220,16 +250,20 @@ public class WalletsFragment extends Fragment {
 
         List<Wallet> payment = new ArrayList<>();
         List<Wallet> saving = new ArrayList<>();
+        // AN-4: Tong tai san = tong so du MOI vi (ca so tiet kiem)
+        double totalAssets = 0;
         for (Wallet w : wallets) {
+            totalAssets += w.getBalance();
             if (w.isSaving()) {
                 saving.add(w);
             } else {
                 payment.add(w);
             }
         }
-        if (tvCount != null) {
-            tvCount.setText(getString(R.string.wallet_count, wallets.size()));
-        }
+        tvTotalAssets.setText(CurrencyUtils.format(totalAssets));
+        tvTotalAssets.setTextColor(ContextCompat.getColor(requireContext(),
+                totalAssets < 0 ? R.color.color_expense : R.color.white));
+        tvCount.setText(getString(R.string.wallet_count, wallets.size()));
         paymentAdapter.submit(payment);
         savingAdapter.submit(saving);
         tvEmptySaving.setVisibility(saving.isEmpty() ? View.VISIBLE : View.GONE);

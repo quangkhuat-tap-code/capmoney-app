@@ -91,11 +91,5 @@
         android:textStyle="bold"
         android:visibility="gone" />
 
-    <!-- Hidden compatibility container so existing adapter references don't crash -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/card_day_container"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
 
 </LinearLayout>

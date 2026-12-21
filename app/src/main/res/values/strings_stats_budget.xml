@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="budget_prev_month">Tháng trước</string>
+    <string name="budget_next_month">Tháng sau</string>
+    <string name="budget_template_top_none">Chưa có khoản chi nào trong tháng này</string>
+    <string name="budget_template_top_for">Hạn mức riêng cho %1$s</string>
+    <string name="stats_section_by_category">Theo danh mục</string>
+    <string name="stats_open_photo_grid">Xem ảnh chi tiêu ở Tab Home</string>
     <!-- Tab Thong ke (Phan 3) -->
     <string name="stats_title">Thống kê</string>
     <string name="stats_tab_expense">Chi tiêu</string>

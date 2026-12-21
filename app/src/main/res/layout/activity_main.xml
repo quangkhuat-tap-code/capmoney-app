@@ -34,15 +34,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:contentDescription="Chụp chi tiêu" />
 
-    <!-- Backward compatibility hidden BottomNavigationView so existing tests/references don't break -->
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_navigation"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        app:menu="@menu/bottom_nav_menu"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
 
     <!-- Floating Pill Bottom Navigation Bar (Pixel-perfect to mockups) -->
     <FrameLayout

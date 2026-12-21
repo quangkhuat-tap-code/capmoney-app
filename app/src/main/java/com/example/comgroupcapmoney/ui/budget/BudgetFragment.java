@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.comgroupcapmoney.R;
 import com.example.comgroupcapmoney.ui.auth.SessionManager;
 import com.example.comgroupcapmoney.model.Budget;
+import com.example.comgroupcapmoney.model.CategoryStat;
 import com.example.comgroupcapmoney.utils.CurrencyUtils;
 import com.example.comgroupcapmoney.utils.DateUtils;
 import com.google.android.material.button.MaterialButton;
@@ -118,14 +119,11 @@ public class BudgetFragment extends Fragment {
             ((TextView) btnAdd).setText("+ " + getString(R.string.budget_add));
         }
 
-        View templateMonthly = view.findViewById(R.id.budget_template_monthly);
-        if (templateMonthly != null) {
-            templateMonthly.setOnClickListener(v -> openForm(null));
-        }
-        View templateCategory = view.findViewById(R.id.budget_template_category);
-        if (templateCategory != null) {
-            templateCategory.setOnClickListener(v -> openForm(null));
-        }
+        // Mau nhanh: dat han muc cho danh muc chi nhieu nhat thang dang xem (chon san danh muc trong form)
+        view.findViewById(R.id.budget_template_category).setOnClickListener(v -> {
+            CategoryStat top = viewModel.getTopCategory().getValue();
+            openForm(null, top != null ? top.getCategoryId() : -1);
+        });
 
         adapter = new BudgetAdapter();
         adapter.setListener(new BudgetAdapter.Listener() {
@@ -156,9 +154,13 @@ public class BudgetFragment extends Fragment {
 
     /** editing = null: che do Them; khac null: che do Sua. */
     private void openForm(@Nullable Budget editing) {
+        openForm(editing, -1);
+    }
+
+    private void openForm(@Nullable Budget editing, int preselectCategoryId) {
         if (getChildFragmentManager().findFragmentByTag(BudgetFormDialog.TAG) != null) return;
         BudgetFormDialog.newInstance(viewModel.getMonthValue(), viewModel.getYearValue(),
-                viewModel.getBudgetedCategoryIds(), editing)
+                viewModel.getBudgetedCategoryIds(), editing, preselectCategoryId)
                 .show(getChildFragmentManager(), BudgetFormDialog.TAG);
     }
 
@@ -174,6 +176,16 @@ public class BudgetFragment extends Fragment {
     }
 
     private void observeViewModel() {
+        TextView tvTemplateSubtitle = requireView().findViewById(R.id.budget_template_category_subtitle);
+        viewModel.getTopCategory().observe(getViewLifecycleOwner(), top -> {
+            if (top == null) {
+                tvTemplateSubtitle.setText(R.string.budget_template_top_none);
+                return;
+            }
+            String icon = top.getCategoryIcon() != null ? top.getCategoryIcon() + " " : "";
+            tvTemplateSubtitle.setText(getString(R.string.budget_template_top_for, icon + top.getCategoryName()));
+        });
+
         viewModel.getPeriod().observe(getViewLifecycleOwner(), p -> {
             if (p == null || p.length < 2) return;
             tvMonth.setText(DateUtils.monthTitle(p[0], p[1]));

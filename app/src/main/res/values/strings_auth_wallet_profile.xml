@@ -65,7 +65,23 @@
     <string name="profile_member_since">Thành viên từ %1$s</string>
     <string name="profile_default_name">Bạn</string>
     <string name="wallet_month_net_label">Chênh lệch thu − chi</string>
+    <string name="wallet_btn_add_short">Thêm ví</string>
+    <string name="profile_label_income_shown">Tổng thu nhập 👁</string>
+    <string name="profile_label_income_hidden">Tổng thu nhập 🙈</string>
+    <string name="profile_label_expense_shown">Tổng chi tiêu 👁</string>
+    <string name="profile_label_expense_hidden">Tổng chi tiêu 🙈</string>
+    <string name="profile_amount_hidden">••••••</string>
+    <string name="wallet_saving_toggle">Thu gọn hoặc mở danh sách sổ tiết kiệm</string>
     <string name="profile_btn_logout">Đăng xuất</string>
     <string name="profile_logout_confirm_title">Đăng xuất?</string>
     <string name="profile_logout_confirm_msg">Bạn sẽ cần đăng nhập lại để dùng ứng dụng.</string>
+    <string name="server_title">Địa chỉ máy chủ</string>
+    <string name="server_help">Nhập IP của máy tính đang chạy backend, ví dụ 192.168.1.5:5000. Điện thoại và máy tính phải dùng chung mạng Wi-Fi.</string>
+    <string name="server_hint">192.168.1.5:5000</string>
+    <string name="server_use_emulator">Dùng máy ảo (10.0.2.2:5000)</string>
+    <string name="server_err_invalid">Địa chỉ không hợp lệ. Ví dụ đúng: 192.168.1.5:5000</string>
+    <string name="server_saved_ok">Đã lưu. Kết nối được máy chủ %1$s</string>
+    <string name="server_saved_unreachable">Đã lưu. Chưa kết nối được %1$s</string>
+    <string name="server_label">Máy chủ: %1$s · Đổi</string>
+    <string name="server_row">Địa chỉ máy chủ</string>
 </resources>

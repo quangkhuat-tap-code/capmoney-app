@@ -251,6 +251,22 @@ public class HomeFragment extends Fragment {
 
         viewModel.getTotals().observe(getViewLifecycleOwner(), this::updateTotalsDisplay);
 
+        TextView badgeToday = requireView().findViewById(R.id.badge_no_expense);
+        viewModel.getTodayExpense().observe(getViewLifecycleOwner(), spent -> {
+            if (spent == null) {
+                badgeToday.setVisibility(View.GONE);
+                return;
+            }
+            boolean none = spent <= 0;
+            badgeToday.setText(none
+                    ? getString(R.string.home_badge_today_none)
+                    : getString(R.string.home_badge_today_spent, CurrencyUtils.format(spent)));
+            badgeToday.setTextColor(ContextCompat.getColor(requireContext(),
+                    none ? R.color.color_income : R.color.color_expense));
+            badgeToday.setBackgroundResource(none ? R.drawable.bg_badge_green_pill : R.drawable.bg_badge_red_pill);
+            badgeToday.setVisibility(View.VISIBLE);
+        });
+
         viewModel.getViewMode().observe(getViewLifecycleOwner(), mode -> {
             boolean isGrid = (mode == HomeViewModel.MODE_GRID);
             rvPhotoGrid.setVisibility(isGrid ? View.VISIBLE : View.GONE);
