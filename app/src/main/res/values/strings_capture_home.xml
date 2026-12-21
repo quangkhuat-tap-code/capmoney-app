@@ -70,4 +70,9 @@
     </string-array>
     <string name="home_offline_banner">Đang xem dữ liệu đã lưu lúc %1$s (không có mạng)</string>
     <string name="home_default_name">bạn</string>
+    <string name="home_filter_cash">🧾  Ví</string>
+    <string name="home_filter_bank">🏦  Ngân hàng</string>
+    <string name="detail_edit">Sửa</string>
+    <string name="stats_filter_cash">Ví</string>
+    <string name="stats_filter_bank">Ngân hàng</string>
 </resources>

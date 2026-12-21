@@ -32,22 +32,18 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_search_24"
+                android:src="@drawable/ic_pencil_16"
                 app:tint="@color/text_secondary"
                 android:contentDescription="Sửa giao dịch" />
 
-            <View
-                android:layout_width="1dp"
-                android:layout_height="16dp"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:background="@color/border_subtle" />
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/ic_gallery_24"
-                app:tint="@color/text_secondary" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="@string/detail_edit"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <!-- Add transaction for this day button (+) -->
@@ -139,6 +135,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop" />
+
+                <!-- Giao dich khong co anh: hien icon danh muc o giua -->
+                <TextView
+                    android:id="@+id/tv_detail_placeholder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textSize="96sp"
+                    android:visibility="gone" />
 
                 <!-- Top Overlay: Category & Wallet Badges -->
                 <LinearLayout

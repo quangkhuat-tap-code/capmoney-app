@@ -65,6 +65,10 @@ public class BudgetFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // Mo Tab Ngan sach lan dau (Android 13+): xin quyen thong bao de 4C-2 chay ca khi
+        // ngan sach da co san (vd tai khoan demo), khong chi khi tu dat ngan sach dau tien
+        BudgetAlertNotifier.maybeAskPermission(requireActivity());
+
         // targetSdk 35+ bat buoc edge-to-edge: day noi dung xuong duoi status bar
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());

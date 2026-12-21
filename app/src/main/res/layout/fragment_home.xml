@@ -347,7 +347,7 @@
                     android:gravity="center"
                     android:paddingStart="14dp"
                     android:paddingEnd="14dp"
-                    android:text="🧾  Wallet"
+                    android:text="@string/home_filter_cash"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
@@ -364,7 +364,7 @@
                     android:gravity="center"
                     android:paddingStart="14dp"
                     android:paddingEnd="14dp"
-                    android:text="🏦  Bank"
+                    android:text="@string/home_filter_bank"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
             </LinearLayout>
