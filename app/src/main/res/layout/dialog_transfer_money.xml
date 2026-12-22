@@ -98,6 +98,16 @@
         android:textColor="@color/text_secondary"
         android:textSize="@dimen/text_size_body" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/transfer_btn_all"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="@string/transfer_all"
+        android:textAllCaps="false"
+        android:textColor="@color/color_accent" />
+
     <EditText
         android:id="@+id/transfer_et_note"
         android:layout_width="match_parent"
