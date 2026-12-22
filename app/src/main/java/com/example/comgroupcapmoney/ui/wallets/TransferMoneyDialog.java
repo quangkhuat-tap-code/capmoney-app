@@ -1,6 +1,8 @@
 package com.example.comgroupcapmoney.ui.wallets;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -71,6 +73,7 @@ public class TransferMoneyDialog extends BottomSheetDialogFragment {
         etAmount = view.findViewById(R.id.transfer_et_amount);
         etNote = view.findViewById(R.id.transfer_et_note);
         btnSubmit = view.findViewById(R.id.transfer_btn_submit);
+        MaterialButton btnAll = view.findViewById(R.id.transfer_btn_all);
 
         List<String> labels = new ArrayList<>();
         for (Wallet w : wallets) {
@@ -110,6 +113,23 @@ public class TransferMoneyDialog extends BottomSheetDialogFragment {
             showSelection();
         });
         etAmount.addTextChangedListener(new WalletFormDialog.AmountFormatter(etAmount));
+        etAmount.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                tvError.setVisibility(View.GONE);
+            }
+        });
+        btnAll.setOnClickListener(v -> {
+            if (wallets.isEmpty()) return;
+            long amount = (long) Math.floor(wallets.get(fromIndex).getBalance());
+            etAmount.setText(CurrencyUtils.formatInput(amount));
+        });
         btnSubmit.setOnClickListener(v -> submit());
     }
 
@@ -136,16 +156,17 @@ public class TransferMoneyDialog extends BottomSheetDialogFragment {
         Wallet from = wallets.get(fromIndex);
         Wallet to = wallets.get(toIndex);
 
-        // Kiem tra tai may truoc khi goi API
-        if (from.getId() == to.getId()) {
+        TransferValidator.Result validation = TransferValidator.validate(
+                from.getId(), to.getId(), amount, from.getBalance());
+        if (validation == TransferValidator.Result.SAME_WALLET) {
             showError(getString(R.string.transfer_error_same));
             return;
         }
-        if (amount <= 0) {
+        if (validation == TransferValidator.Result.INVALID_AMOUNT) {
             showError(getString(R.string.transfer_error_amount));
             return;
         }
-        if (amount > from.getBalance()) {
+        if (validation == TransferValidator.Result.NOT_ENOUGH_BALANCE) {
             showError(getString(R.string.transfer_error_balance));
             return;
         }
