@@ -2,9 +2,12 @@ package com.example.comgroupcapmoney.ui.auth;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Patterns;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -50,6 +53,8 @@ public class LoginActivity extends AppCompatActivity {
         layoutPassword = findViewById(R.id.auth_layout_password);
         etEmail = findViewById(R.id.auth_et_email);
         etPassword = findViewById(R.id.auth_et_password);
+        clearErrorOnTyping(etEmail, layoutEmail);
+        clearErrorOnTyping(etPassword, layoutPassword);
         btnLogin = findViewById(R.id.auth_btn_login);
         progress = findViewById(R.id.auth_progress);
         TextView tvGoRegister = findViewById(R.id.auth_tv_go_register);
@@ -57,6 +62,13 @@ public class LoginActivity extends AppCompatActivity {
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
         btnLogin.setOnClickListener(v -> submit());
+        etPassword.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                submit();
+                return true;
+            }
+            return false;
+        });
         tvGoRegister.setOnClickListener(v -> startActivity(new Intent(this, RegisterActivity.class)));
 
         // Chon may chu backend truoc khi dang nhap (chay tren dien thoai that)
@@ -120,6 +132,21 @@ public class LoginActivity extends AppCompatActivity {
 
     static String text(TextInputEditText et) {
         return et.getText() != null ? et.getText().toString() : "";
+    }
+
+    static void clearErrorOnTyping(TextInputEditText et, TextInputLayout layout) {
+        et.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                layout.setError(null);
+            }
+        });
     }
 
     // targetSdk 35+ bat buoc edge-to-edge: chua cho status bar, thanh dieu huong va ban phim
