@@ -22,6 +22,7 @@ import com.example.comgroupcapmoney.R;
 import com.example.comgroupcapmoney.model.Wallet;
 import com.example.comgroupcapmoney.ui.auth.SessionManager;
 import com.example.comgroupcapmoney.utils.CurrencyUtils;
+import com.example.comgroupcapmoney.utils.DateUtils;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -151,7 +152,7 @@ public class WalletsFragment extends Fragment {
             int m = p[0];
             int y = p[1];
             if (tvMonthTitle != null) {
-                tvMonthTitle.setText("tháng " + m + " " + y);
+                tvMonthTitle.setText(DateUtils.monthTitle(m, y));
             }
             boolean isCurrent = viewModel.isCurrentMonth();
             if (btnNextMonth != null) {
