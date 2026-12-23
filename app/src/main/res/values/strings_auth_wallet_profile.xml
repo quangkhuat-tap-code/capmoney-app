@@ -51,6 +51,8 @@
     <string name="transfer_hint_amount">Số tiền</string>
     <string name="transfer_hint_note">Ghi chú (không bắt buộc)</string>
     <string name="transfer_available">Số dư khả dụng: %1$s</string>
+    <string name="transfer_all">Chuyển hết</string>
+    <string name="transfer_history_total">Đã chuyển %1$s trong %2$d lần</string>
     <string name="transfer_btn">Chuyển</string>
     <string name="transfer_need_two_wallets">Cần ít nhất 2 ví để chuyển tiền</string>
     <string name="transfer_error_same">Ví nguồn và ví đích phải khác nhau</string>

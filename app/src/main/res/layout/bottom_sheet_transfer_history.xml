@@ -54,6 +54,15 @@
             android:src="@drawable/ic_chevron_right_24" />
     </LinearLayout>
 
+    <TextView
+        android:id="@+id/transfer_history_tv_total"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/text_size_body"
+        android:visibility="gone" />
+
     <com.google.android.material.progressindicator.CircularProgressIndicator
         android:id="@+id/transfer_history_progress"
         android:layout_width="wrap_content"

@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -45,6 +46,10 @@ public class RegisterActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.auth_et_email);
         etPassword = findViewById(R.id.auth_et_password);
         etConfirm = findViewById(R.id.auth_et_confirm);
+        LoginActivity.clearErrorOnTyping(etFullName, layoutFullName);
+        LoginActivity.clearErrorOnTyping(etEmail, layoutEmail);
+        LoginActivity.clearErrorOnTyping(etPassword, layoutPassword);
+        LoginActivity.clearErrorOnTyping(etConfirm, layoutConfirm);
         btnRegister = findViewById(R.id.auth_btn_register);
         progress = findViewById(R.id.auth_progress);
         TextView tvGoLogin = findViewById(R.id.auth_tv_go_login);
@@ -52,6 +57,13 @@ public class RegisterActivity extends AppCompatActivity {
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
         btnRegister.setOnClickListener(v -> submit());
+        etConfirm.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                submit();
+                return true;
+            }
+            return false;
+        });
         tvGoLogin.setOnClickListener(v -> finish());
 
         viewModel.getLoading().observe(this, this::setLoading);

@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.comgroupcapmoney.R;
 import com.example.comgroupcapmoney.model.Transfer;
 import com.example.comgroupcapmoney.ui.auth.SessionManager;
+import com.example.comgroupcapmoney.utils.CurrencyUtils;
 import com.example.comgroupcapmoney.utils.DateUtils;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -28,6 +29,7 @@ public class TransferHistoryBottomSheet extends BottomSheetDialogFragment {
     private TransferHistoryAdapter adapter;
 
     private TextView tvMonth;
+    private TextView tvTotal;
     private View btnNext;
     private View progress;
     private RecyclerView rvList;
@@ -61,6 +63,7 @@ public class TransferHistoryBottomSheet extends BottomSheetDialogFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         tvMonth = view.findViewById(R.id.transfer_history_tv_month);
+        tvTotal = view.findViewById(R.id.transfer_history_tv_total);
         btnNext = view.findViewById(R.id.transfer_history_btn_next);
         progress = view.findViewById(R.id.transfer_history_progress);
         rvList = view.findViewById(R.id.transfer_history_rv);
@@ -99,6 +102,7 @@ public class TransferHistoryBottomSheet extends BottomSheetDialogFragment {
         List<Transfer> list = viewModel.getTransfers().getValue();
 
         progress.setVisibility(loading ? View.VISIBLE : View.GONE);
+        tvTotal.setVisibility(View.GONE);
         btnRetry.setVisibility(error != null && !loading ? View.VISIBLE : View.GONE);
 
         if (loading) {
@@ -116,6 +120,13 @@ public class TransferHistoryBottomSheet extends BottomSheetDialogFragment {
             tvState.setVisibility(View.GONE);
             rvList.setVisibility(View.VISIBLE);
             adapter.submit(list);
+            double total = 0;
+            for (Transfer transfer : list) {
+                total += transfer.getAmount();
+            }
+            tvTotal.setText(getString(R.string.transfer_history_total,
+                    CurrencyUtils.format(total), list.size()));
+            tvTotal.setVisibility(View.VISIBLE);
         }
     }
 }
