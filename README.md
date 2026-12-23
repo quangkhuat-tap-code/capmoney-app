@@ -22,8 +22,15 @@ bản AGP mới hơn mức Android Studio Stable hỗ trợ sẽ làm máy khác
 3. **File → Sync Project with Gradle Files**, chờ sync xong.
 4. Chọn cấu hình **app** và máy ảo, bấm **Run**.
 
-Máy ảo gọi backend qua `http://10.0.2.2:5000/api/` (`data/api/ApiClient.java`).
-Điện thoại thật: đổi `10.0.2.2` thành IP LAN của máy chạy backend, hai máy chung WiFi.
+Máy ảo gọi backend qua `http://10.0.2.2:5000` (mặc định, khai báo ở `data/api/ServerConfig.java`).
+
+Điện thoại thật: **không cần sửa code**. Điện thoại và máy tính dùng chung Wi-Fi, bấm dòng "Máy chủ: … · Đổi" ở màn Đăng nhập (hoặc Tab Cá nhân → Địa chỉ máy chủ) rồi nhập IP LAN của máy chạy backend, ví dụ `192.168.1.5`. Thiếu cổng thì app tự thêm `:5000`; máy chủ HTTPS phải ghi rõ cổng, ví dụ `https://ten-mien:443`.
+
+## Kiểm tra trước khi mở PR
+
+```bash
+./gradlew testDebugUnitTest lintDebug assembleDebug
+```
 
 ## File riêng từng máy (không commit)
 

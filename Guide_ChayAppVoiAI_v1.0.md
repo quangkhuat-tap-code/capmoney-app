@@ -44,7 +44,7 @@ Mở Claude Code tại **thư mục cha `capmoney/`**, không mở riêng từng
 Chạy backend giúp tôi: kiểm tra Node, MySQL và file .env, cài thư viện, chạy npm run db:init, chạy migration trong thư mục migrations, rồi chạy npm run seed:demo. Báo lỗi nào cần tôi tự làm.
 ```
 
-- File `.env`: copy từ `.env.example` rồi **tự điền** `DB_PASS` (mật khẩu MySQL của bạn). **Không dán mật khẩu vào khung chat với AI.**
+- File `.env`: copy từ `.env.example` rồi **tự điền** `DB_PASS` (mật khẩu MySQL của bạn) và `JWT_SECRET` (cách tạo ở README backend). **Không dán mật khẩu vào khung chat với AI.**
 - Nếu AI báo `MySQL80 Stopped` mà không bật được: bật bằng tay (xem mục 4).
 
 ### Bước 3: Tự chạy server trong terminal của bạn
@@ -94,13 +94,13 @@ Android Studio sync lỗi / nút Run bị mờ. Đọc log mới nhất của An
 | `jlink ... does not exist` | Gradle chạy bằng JRE của extension Java trong VS Code | "Tắt Gradle daemon cũ bằng gradlew --stop rồi build lại" |
 | Backend `EADDRINUSE :5000` | Đã có server khác giữ cổng 5000 | "Tìm tiến trình đang giữ cổng 5000, cho tôi xem nó là gì trước khi tắt" |
 | Backend `ECONNREFUSED 3306` | MySQL chưa chạy | Bật MySQL80 (mục 4) |
-| App báo lỗi mạng khi đăng nhập | Backend chưa chạy, hoặc chạy trên điện thoại thật | Máy ảo dùng `10.0.2.2:5000`. Điện thoại thật: "Đổi BASE_URL trong ApiClient.java sang IP LAN của máy tôi" (đừng commit thay đổi này) |
+| App báo lỗi mạng khi đăng nhập | Backend chưa chạy, hoặc chạy trên điện thoại thật | Máy ảo dùng `10.0.2.2:5000`. Điện thoại thật: nhập IP LAN của máy tính ở dòng "Máy chủ" trên màn Đăng nhập, không cần sửa code |
 | Đăng nhập demo sai mật khẩu | Chưa chạy seed hoặc DB bị reset | `npm run seed:demo` |
 
 ## 6. Quy tắc khi dùng AI với repo chung
 
 1. **Không để AI nâng AGP hoặc Gradle rồi commit.** Android Studio Upgrade Assistant cũng vậy. Cả nhóm dùng chung phiên bản ghi trong `README.md`; muốn đổi thì hỏi nhóm trước.
-2. **Không commit file riêng từng máy:** `local.properties`, `.idea/`, `.env`, đổi IP trong `ApiClient.java`.
+2. **Không commit file riêng từng máy:** `local.properties`, `.idea/`, `.env`.
 3. Bảo AI **"chưa commit"** khi chỉ nhờ sửa lỗi chạy máy mình. Khi commit, yêu cầu AI tạo **nhánh mới từ `develop`** và mở PR, không commit thẳng vào `develop`.
 4. **Không dán mật khẩu, token, khoá API** vào khung chat. Để AI đọc từ file `.env` trên máy nếu cần.
 5. AI báo "xong" thì vẫn tự mở app kiểm tra lại: đăng nhập, xem ví, giao dịch, ngân sách.
