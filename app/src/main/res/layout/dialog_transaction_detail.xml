@@ -150,7 +150,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="top"
-                    android:layout_margin="16dp"
+                    android:background="#B30B0B0E"
+                    android:padding="16dp"
                     android:orientation="horizontal">
 
                     <!-- Category Badge -->
